@@ -3,471 +3,325 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TrueLine | Posture support you can't see</title>
-<meta name="description" content="TrueLine is a discreet posture wearable that buzzes when you slouch and tracks your progress in a companion app.">
+<title>TrueLine posture sensor</title>
+<meta name="description" content="TrueLine is a small sensor you wear under your shirt. It buzzes when you slouch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#3b5675; --navy-dark:#26394f; --ink:#1d2a38; --muted:#5d6b7a;
-    --line:#dfe5ec; --bg:#f6f8fa; --white:#fff; --sun:#f4c95d; --coral:#e2725b;
+    --slate:#3f5877;
+    --slate-deep:#2c3f57;
+    --ink:#22303f;
+    --soft:#5f6d7c;
+    --mist:#e9eef3;
+    --bulb:#ffd95e;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Work Sans',system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:17px}
-  h1,h2,h3{font-family:'Barlow Condensed',sans-serif;color:var(--navy);line-height:1.05;letter-spacing:.01em}
-  h2{font-size:clamp(2.2rem,4.5vw,3.4rem);text-transform:uppercase}
-  a{color:inherit}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-  .eyebrow{font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:12px;display:block}
-  .btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--navy);transition:transform .15s,background .15s,color .15s;cursor:pointer;font-size:1rem;font-family:inherit}
-  .btn-primary{background:var(--navy);color:#fff}
-  .btn-primary:hover{background:var(--navy-dark);border-color:var(--navy-dark);transform:translateY(-2px)}
-  .btn-ghost{background:transparent;color:var(--navy)}
-  .btn-ghost:hover{background:var(--navy);color:#fff}
-  section{padding:96px 0}
+  body{font-family:'Archivo',system-ui,sans-serif;font-variation-settings:"wdth" 100;color:var(--ink);background:#fff;font-size:18px;line-height:1.6}
+  a{color:var(--slate)}
+  :focus-visible{outline:3px solid var(--bulb);outline-offset:3px}
+  .col{max-width:1040px;margin:0 auto;padding:0 28px}
+  .read{max-width:620px}
+  h2{font-weight:800;font-variation-settings:"wdth" 70;font-size:clamp(2.2rem,5vw,3.2rem);line-height:1;color:var(--slate);margin-bottom:22px}
+  p+p{margin-top:16px}
+  .btn{display:inline-block;background:var(--slate);color:#fff;text-decoration:none;font:inherit;font-weight:600;padding:14px 24px;border:0;border-radius:6px;cursor:pointer}
+  .btn:hover{background:var(--slate-deep)}
 
-  /* nav */
-  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .logo{font-family:'Barlow Condensed';font-weight:800;font-size:1.7rem;color:var(--navy);text-decoration:none;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
-  .logo span{display:inline-block;width:4px;height:24px;background:var(--navy);border-radius:2px}
-  .navlinks{display:flex;gap:30px;align-items:center}
-  .navlinks a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--muted)}
-  .navlinks a:hover{color:var(--navy)}
-  .navlinks .btn{padding:10px 22px;color:#fff;font-size:.9rem}
-  @media(max-width:820px){.navlinks a:not(.btn){display:none}}
+  header.top{padding:22px 0}
+  header.top .col{display:flex;justify-content:space-between;align-items:center}
+  .name{font-weight:800;font-variation-settings:"wdth" 75;font-size:1.5rem;color:var(--slate);text-decoration:none}
+  header.top nav a{margin-left:24px;text-decoration:none;color:var(--soft);font-size:.95rem}
+  header.top nav a:hover{color:var(--slate)}
+  @media(max-width:640px){header.top nav a:not(:last-child){display:none}}
 
   /* hero */
-  .hero{padding:80px 0 100px;background:radial-gradient(ellipse at 85% 20%,#e6edf5 0,transparent 55%),var(--white);overflow:hidden;position:relative}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-  .hero h1{font-size:clamp(3.2rem,7vw,5.8rem);text-transform:uppercase;font-weight:800}
-  .hero h1 em{font-style:normal;color:var(--coral)}
-  .hero p.lead{font-size:1.2rem;color:var(--muted);margin:22px 0 34px;max-width:520px}
-  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
-  .hero .tags{display:flex;gap:22px;margin-top:38px;flex-wrap:wrap;font-size:.92rem;color:var(--muted);font-weight:500}
-  .hero .tags div::before{content:"✓";color:var(--navy);font-weight:700;margin-right:7px}
-  .hero-art{position:relative;aspect-ratio:1;max-width:480px;justify-self:center;width:100%}
-  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:360px}}
-  .pulse{animation:pulse 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
-  .pulse.d2{animation-delay:.8s}
-  @keyframes pulse{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+  .hero{padding:40px 0 90px}
+  .hero svg{width:100%;height:auto;display:block;overflow:visible}
+  .hero text{font-family:'Archivo',sans-serif;font-weight:800;font-variation-settings:"wdth" 62;fill:var(--slate)}
+  .hero .under{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:8px}
+  .hero .under p{font-size:1.3rem;max-width:540px}
+  .hero .under .price{color:var(--soft);font-size:.95rem;margin-top:10px;text-align:right}
+  @media(max-width:720px){.hero .under{grid-template-columns:1fr}.hero .under .price{text-align:left}}
 
-  /* problem */
-  .problem{background:var(--navy);color:#fff}
-  .problem h2{color:#fff}
-  .problem .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
-  .problem .card{border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:30px}
-  .problem .card h3{color:var(--sun);font-size:1.6rem;margin-bottom:8px;text-transform:uppercase}
-  .problem .card p{color:#cfdae6}
-  .problem .intro{max-width:640px;color:#cfdae6;font-size:1.1rem;margin-top:16px}
-  @media(max-width:820px){.problem .grid{grid-template-columns:1fr}}
+  section{padding:90px 0}
+  .tint{background:var(--mist)}
 
-  /* how it works */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px;counter-reset:step}
-  .step{position:relative;padding-top:20px}
-  .step .num{font-family:'Barlow Condensed';font-size:4.5rem;font-weight:800;color:var(--line);line-height:1}
-  .step h3{font-size:1.7rem;margin:6px 0 10px;text-transform:uppercase}
-  .step p{color:var(--muted)}
-  @media(max-width:820px){.steps{grid-template-columns:1fr}}
-  .center{text-align:center}
-  .center .sub{max-width:600px;margin:14px auto 0;color:var(--muted)}
+  /* why */
+  .why .col{display:grid;grid-template-columns:260px 1fr;gap:56px}
+  .why .side{color:var(--soft);font-size:.95rem;padding-top:10px;border-top:3px solid var(--slate)}
+  @media(max-width:760px){.why .col{grid-template-columns:1fr;gap:24px}}
 
-  /* features */
-  .features{background:var(--bg)}
-  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
-  .feat{background:#fff;border-radius:18px;padding:30px 26px;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
-  .feat:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(38,57,79,.09)}
-  .feat .ic{width:52px;height:52px;border-radius:14px;background:#e6edf5;display:grid;place-items:center;margin-bottom:18px}
-  .feat h3{font-size:1.45rem;margin-bottom:6px;text-transform:uppercase}
-  .feat p{color:var(--muted);font-size:.95rem}
-  @media(max-width:960px){.feat-grid{grid-template-columns:1fr 1fr}}
-  @media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+  /* what it does */
+  .parts{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .parts dl{display:grid;grid-template-columns:34px 1fr;row-gap:24px}
+  .parts dt{width:28px;height:28px;border-radius:50%;background:var(--slate);color:#fff;font-weight:700;font-size:.85rem;display:grid;place-items:center;margin-top:2px}
+  .parts dd b{display:block;color:var(--slate)}
+  .parts dd{color:var(--soft)}
+  @media(max-width:800px){.parts{grid-template-columns:1fr}}
 
   /* app */
-  .app .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-  .app ul{list-style:none;margin-top:26px}
-  .app li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
-  .app li b{display:block;color:var(--navy)}
-  .app li span{color:var(--muted);font-size:.95rem}
-  .app li .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-top:8px}
-  .phone{width:290px;margin:0 auto;background:var(--ink);border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(29,42,56,.25)}
-  .screen{background:#fff;border-radius:34px;padding:28px 22px;min-height:560px}
-  .screen .hi{font-size:.8rem;color:var(--muted)}
-  .screen .ttl{font-family:'Barlow Condensed';font-weight:700;font-size:1.6rem;color:var(--navy);margin-bottom:18px}
-  .ring{display:grid;place-items:center;margin:8px 0 18px}
-  .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-  .stat{background:var(--bg);border-radius:14px;padding:12px}
-  .stat small{display:block;color:var(--muted);font-size:.7rem}
-  .stat strong{font-family:'Barlow Condensed';font-size:1.5rem;color:var(--navy)}
-  .friends{background:var(--navy);color:#fff;border-radius:14px;padding:14px;font-size:.8rem}
-  .friends .f{display:flex;justify-content:space-between;padding:4px 0}
-  @media(max-width:860px){.app .wrap{grid-template-columns:1fr}}
+  .app{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center}
+  .phone{background:var(--ink);border-radius:40px;padding:11px}
+  .screen{background:#fff;border-radius:30px;padding:26px 22px 30px}
+  .screen h3{font-size:1.05rem;color:var(--slate);margin-bottom:4px}
+  .screen .sm{font-size:.8rem;color:var(--soft)}
+  .bars{display:flex;align-items:flex-end;gap:7px;height:120px;margin:22px 0 8px;border-bottom:1px solid var(--mist)}
+  .bars div{flex:1;background:var(--slate);border-radius:3px 3px 0 0}
+  .bars div.today{background:var(--bulb)}
+  .days{display:flex;gap:7px;font-size:.68rem;color:var(--soft)}
+  .days span{flex:1;text-align:center}
+  .streak{margin-top:22px;font-size:.85rem}
+  .streak div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--mist)}
+  @media(max-width:800px){.app{grid-template-columns:1fr}.phone{max-width:300px}}
 
-  /* audience */
-  .aud-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:52px}
-  .aud{border-radius:22px;padding:40px;background:var(--bg);position:relative;overflow:hidden}
-  .aud .age{font-family:'Barlow Condensed';font-weight:800;font-size:1rem;letter-spacing:.1em;color:var(--coral);text-transform:uppercase}
-  .aud h3{font-size:2.2rem;text-transform:uppercase;margin:6px 0 14px}
-  .aud p{color:var(--muted);margin-bottom:14px}
-  .aud ul{padding-left:20px;color:var(--ink)}
-  .aud li{margin:6px 0}
-  @media(max-width:820px){.aud-grid{grid-template-columns:1fr}}
+  /* who */
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:10px}
+  .who h3{font-size:1.25rem;color:var(--slate);margin-bottom:8px}
+  .who p{color:var(--soft)}
+  @media(max-width:720px){.who{grid-template-columns:1fr;gap:32px}}
 
-  /* compare */
-  .compare{background:var(--bg)}
-  table{width:100%;border-collapse:collapse;margin-top:46px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
-  th,td{padding:18px 22px;text-align:left;border-bottom:1px solid var(--line)}
-  th{font-family:'Barlow Condensed';font-size:1.2rem;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);background:#eef2f6}
-  th.us{background:var(--navy);color:#fff}
-  td.us{font-weight:600;color:var(--navy);background:#f3f6fa}
-  tr:last-child td{border-bottom:none}
-  .yes{color:#2f8a5b;font-weight:700}.no{color:#b0b9c3}
-  @media(max-width:600px){th,td{padding:12px 10px;font-size:.85rem}}
-
-  /* pricing */
-  .price-card{max-width:520px;margin:52px auto 0;border:2px solid var(--navy);border-radius:26px;padding:46px 40px;text-align:center;position:relative;background:#fff}
-  .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border-radius:999px}
-  .price{font-family:'Barlow Condensed';font-size:5rem;font-weight:800;color:var(--navy);line-height:1;margin:14px 0 4px}
-  .price small{font-size:1.4rem;color:var(--muted);font-weight:600}
-  .price-card ul{list-style:none;text-align:left;margin:28px 0 32px}
-  .price-card li{padding:9px 0;border-bottom:1px dashed var(--line)}
-  .price-card li::before{content:"✓";color:var(--coral);font-weight:700;margin-right:10px}
-  .qty{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:22px}
-  .qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.2rem;cursor:pointer;color:var(--navy)}
-  .qty output{font-weight:600;min-width:30px;font-size:1.15rem}
-  .total{color:var(--muted);font-size:.95rem;margin-bottom:18px}
-  .fine{font-size:.8rem;color:var(--muted);margin-top:14px}
+  /* order */
+  .order{background:var(--slate);color:#fff}
+  .order h2{color:#fff}
+  .order-grid{display:grid;grid-template-columns:1fr 360px;gap:64px;align-items:start}
+  .order ul{margin:18px 0 0 20px;color:#d7e0ea}
+  .order li{margin:4px 0}
+  .box{background:#fff;color:var(--ink);border-radius:10px;padding:30px}
+  .box .amt{font-weight:800;font-variation-settings:"wdth" 70;font-size:3.4rem;line-height:1;color:var(--slate)}
+  .box .row{display:flex;justify-content:space-between;align-items:center;margin:22px 0}
+  .stepper{display:flex;align-items:center;border:1px solid #cfd8e2;border-radius:6px}
+  .stepper button{width:40px;height:40px;background:none;border:0;font-size:1.2rem;cursor:pointer;color:var(--slate)}
+  .stepper output{width:34px;text-align:center;font-weight:600}
+  .box label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 5px}
+  .box input{width:100%;padding:11px 12px;border:1px solid #cfd8e2;border-radius:6px;font:inherit}
+  .box .btn{width:100%;margin-top:22px}
+  .box .note{font-size:.82rem;color:var(--soft);margin-top:12px}
+  .done{display:none}
+  @media(max-width:800px){.order-grid{grid-template-columns:1fr}}
 
   /* faq */
-  .faq-list{max-width:760px;margin:46px auto 0}
-  details{border-bottom:1px solid var(--line);padding:22px 0}
-  summary{cursor:pointer;font-weight:600;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:20px;color:var(--navy)}
-  summary::after{content:"+";font-size:1.5rem;line-height:1;transition:transform .2s}
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{margin-top:12px;color:var(--muted)}
+  .qa{max-width:680px}
+  .qa h3{font-size:1.1rem;color:var(--slate);margin-top:30px}
+  .qa p{color:var(--soft);margin-top:4px}
 
-  /* cta + footer */
-  .cta-band{background:var(--navy);color:#fff;text-align:center;padding:90px 0}
-  .cta-band h2{color:#fff}
-  .cta-band p{color:#cfdae6;margin:14px 0 30px;font-size:1.1rem}
-  .cta-band .btn{background:#fff;color:var(--navy);border-color:#fff}
-  .cta-band .btn:hover{background:var(--sun);border-color:var(--sun)}
-  footer{background:var(--navy-dark);color:#9fb0c3;padding:40px 0;font-size:.9rem}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
-  footer .logo{color:#fff}footer .logo span{background:#fff}
-
-  /* modal */
-  .modal{position:fixed;inset:0;background:rgba(29,42,56,.55);display:none;place-items:center;z-index:100;padding:20px}
-  .modal.open{display:grid}
-  .modal-box{background:#fff;border-radius:22px;padding:36px;max-width:440px;width:100%;position:relative}
-  .modal-box h3{font-size:2rem;text-transform:uppercase;margin-bottom:8px}
-  .modal-box p{color:var(--muted);margin-bottom:20px}
-  .modal-box label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 6px}
-  .modal-box input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit}
-  .modal-box input:focus{outline:2px solid var(--navy);border-color:transparent}
-  .modal-box .btn{width:100%;margin-top:22px}
-  .close{position:absolute;top:14px;right:18px;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--muted)}
-  .thanks{display:none;text-align:center}
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-  .reveal.in{opacity:1;transform:none}
+  footer{padding:36px 0;color:var(--soft);font-size:.9rem;border-top:1px solid var(--mist)}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a href="#" class="logo"><span></span>TRUELINE</a>
-    <div class="navlinks">
+<header class="top">
+  <div class="col">
+    <a class="name" href="#">TrueLine</a>
+    <nav>
       <a href="#how">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#app">App</a>
-      <a href="#faq">FAQ</a>
-      <a href="#buy" class="btn btn-primary">Pre-order</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Posture support, reimagined</span>
-      <h1>Align your <em>everyday.</em></h1>
-      <p class="lead">TrueLine is a slim posture wearable that sits under your clothes, gives a gentle buzz when you start to slouch, and tracks your progress in a companion app.</p>
-      <div class="ctas">
-        <a href="#buy" class="btn btn-primary">Pre-order TrueLine</a>
-        <a href="#how" class="btn btn-ghost">See how it works</a>
-      </div>
-      <div class="tags"><div>Invisible under clothes</div><div>Gentle vibration alerts</div><div>Streaks with friends</div></div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 400 400" width="100%" height="100%">
-        <circle cx="200" cy="200" r="180" fill="#e6edf5"/>
-        <circle cx="200" cy="200" r="130" fill="#fff"/>
-        <!-- spine line -->
-        <path d="M200 70 C 192 130, 208 180, 200 240 S 194 310, 200 340" stroke="#3b5675" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
-        <!-- bands -->
-        <path d="M120 150 Q 200 120 280 150" stroke="#3b5675" stroke-width="14" fill="none" stroke-linecap="round"/>
-        <path d="M130 170 L200 205 L270 170" stroke="#5d7a9a" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- device -->
-        <circle class="pulse" cx="200" cy="205" r="34" fill="none" stroke="#e2725b" stroke-width="3"/>
-        <circle class="pulse d2" cx="200" cy="205" r="34" fill="none" stroke="#e2725b" stroke-width="3"/>
-        <rect x="176" y="186" width="48" height="38" rx="12" fill="#26394f"/>
-        <circle cx="200" cy="205" r="6" fill="#f4c95d"/>
-        <!-- labels -->
-        <g font-family="Work Sans" font-size="13" font-weight="600" fill="#3b5675">
-          <rect x="260" y="250" width="118" height="34" rx="17" fill="#fff" stroke="#dfe5ec"/>
-          <text x="319" y="272" text-anchor="middle">Bzz… sit tall</text>
-          <rect x="20" y="96" width="112" height="34" rx="17" fill="#fff" stroke="#dfe5ec"/>
-          <text x="76" y="118" text-anchor="middle">Stretch bands</text>
-        </g>
-      </svg>
-    </div>
+      <a href="#app">The app</a>
+      <a href="#questions">Questions</a>
+      <a href="#order">Buy</a>
+    </nav>
   </div>
 </header>
 
-<section class="problem">
-  <div class="wrap">
-    <span class="eyebrow" style="color:var(--sun)">The problem</span>
-    <h2>Screens are reshaping our shoulders.</h2>
-    <p class="intro">Long hours of sitting, laptops and phones push students and office workers into rounded, hunched shoulders, and most people don't notice until it hurts.</p>
-    <div class="grid">
-      <div class="card reveal"><h3>Too much sitting</h3><p>Studying, scrolling and desk work add up to hours every day in the same slumped position.</p></div>
-      <div class="card reveal"><h3>No reminders</h3><p>Bad posture happens slowly. Without a nudge, it's easy to forget and hard to stay motivated to fix it.</p></div>
-      <div class="card reveal"><h3>Bulky braces</h3><p>Traditional posture correctors are uncomfortable, restrictive and obvious under clothes, so people stop wearing them.</p></div>
+<div class="hero">
+  <div class="col">
+    <svg viewBox="0 0 1000 230" role="img" aria-label="Sit up straight.">
+      <path id="spine" d="M0,120 C250,220 600,220 990,110" fill="none"/>
+      <text font-size="170"><textPath href="#spine">Sit up straight.</textPath></text>
+    </svg>
+    <div class="under">
+      <p>TrueLine is a small sensor you wear under your shirt. When you start to slouch, it gives you a quiet buzz, and that's your cue to sit back up.</p>
+      <div>
+        <a class="btn" href="#order">Get notified when it's back</a>
+        <div class="price">Sold out right now ($95)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="why tint">
+  <div class="col">
+    <div class="side">Why we're making it</div>
+    <div class="read">
+      <p>Between homework, laptops and phones, a lot of us spend most of the day hunched over a screen. Rounded shoulders creep in slowly, and most people don't notice until their back starts to hurt.</p>
+      <p>Posture braces exist, but they're bulky, they show through your clothes, and they hold you in place instead of teaching you anything. So people stop wearing them.</p>
+      <p>We wanted something you'd actually keep on: small enough to forget about, and smart enough to tell you when you've slipped.</p>
     </div>
   </div>
 </section>
 
 <section id="how">
-  <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">How it works</span>
-      <h2>Wear it. Feel it. Fix it.</h2>
-      <p class="sub">TrueLine works with your body instead of locking it in place.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><div class="num">01</div><h3>Slip it on</h3><p>Soft, stretchy bands hold the small sensor at the center of your back. It's thin enough to wear under a T-shirt or work shirt all day.</p></div>
-      <div class="step reveal"><div class="num">02</div><h3>Get a nudge</h3><p>When you start to slouch, TrueLine gives a quiet vibration, a cue only you can feel, to sit back up.</p></div>
-      <div class="step reveal"><div class="num">03</div><h3>Build the habit</h3><p>The app tracks your posture over time and gradually raises the bar, so good posture becomes automatic.</p></div>
+  <div class="col">
+    <h2>What's in it</h2>
+    <div class="parts">
+      <svg viewBox="0 0 360 380" aria-label="Diagram of TrueLine worn on the upper back">
+        <!-- torso from behind -->
+        <path d="M150 30 q30 -14 60 0 l4 34 q70 10 92 40 q14 40 10 120 l-6 140 h-260 l-6 -140 q-4 -80 10 -120 q22 -30 92 -40 z" fill="#e9eef3"/>
+        <path d="M180 74 v280" stroke="#c4cfdb" stroke-width="2" stroke-dasharray="3 8"/>
+        <!-- bands -->
+        <path d="M70 118 q110 -30 220 0" stroke="#3f5877" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M84 132 L180 176 L276 132" stroke="#6d84a0" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- sensor -->
+        <rect x="160" y="160" width="40" height="32" rx="9" fill="#2c3f57"/>
+        <circle cx="180" cy="176" r="5" fill="#ffd95e"/>
+        <!-- callouts -->
+        <g font-family="Archivo, sans-serif" font-size="13" font-weight="700" fill="#fff">
+          <line x1="200" y1="176" x2="300" y2="214" stroke="#3f5877"/>
+          <circle cx="312" cy="218" r="13" fill="#3f5877"/><text x="312" y="223" text-anchor="middle">A</text>
+          <line x1="250" y1="112" x2="300" y2="72" stroke="#3f5877"/>
+          <circle cx="310" cy="64" r="13" fill="#3f5877"/><text x="310" y="69" text-anchor="middle">B</text>
+          <line x1="110" y1="148" x2="54" y2="214" stroke="#3f5877"/>
+          <circle cx="46" cy="222" r="13" fill="#3f5877"/><text x="46" y="227" text-anchor="middle">C</text>
+        </g>
+      </svg>
+      <dl>
+        <dt>A</dt><dd><b>The sensor</b>A small pod that sits between your shoulder blades. It notices when your back starts to round and buzzes so only you can feel it.</dd>
+        <dt>B</dt><dd><b>Stretch bands</b>Soft, flexible bands keep the sensor in place and gently guide your shoulders back without locking you up.</dd>
+        <dt>C</dt><dd><b>Thin enough to hide</b>It sits flat under a T-shirt, hoodie or work shirt, so nobody else has to know you're wearing it.</dd>
+      </dl>
     </div>
   </div>
 </section>
 
-<section id="features" class="features">
-  <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">Why TrueLine</span>
-      <h2>Comfortable. Discreet. Daily.</h2>
-    </div>
-    <div class="feat-grid">
-      <div class="feat reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3b5675" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M3 3l18 18"/></svg></div><h3>Invisible</h3><p>Slim enough that nobody can see it through your clothes.</p></div>
-      <div class="feat reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3b5675" stroke-width="2" stroke-linecap="round"><rect x="7" y="4" width="10" height="16" rx="3"/><path d="M3 9v6M21 9v6"/></svg></div><h3>Smart buzz</h3><p>Gentle vibration alerts the moment your posture slips.</p></div>
-      <div class="feat reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3b5675" stroke-width="2" stroke-linecap="round"><path d="M3 12c3-4 6 4 9 0s6 4 9 0"/></svg></div><h3>Stretch fit</h3><p>Flexible bands guide your back into place without digging in.</p></div>
-      <div class="feat reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3b5675" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Real progress</h3><p>See your stats and watch your posture improve week by week.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="app" class="app">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">The companion app</span>
-      <h2>Your posture, by the numbers.</h2>
-      <ul>
-        <li><i class="dot"></i><div><b>Posture stats</b><span>See how much of your day you spent sitting tall, and when you tend to slump.</span></div></li>
-        <li><i class="dot"></i><div><b>Gradual adjustment</b><span>TrueLine eases you toward better posture a little at a time, without forcing it.</span></div></li>
-        <li><i class="dot"></i><div><b>Streaks with friends</b><span>Keep a daily streak going and compare with friends to stay motivated.</span></div></li>
-      </ul>
+<section id="app" class="tint">
+  <div class="col app">
+    <div class="read">
+      <h2>See how you're doing</h2>
+      <p>The free TrueLine app shows how much of each day you spent sitting up straight and when you tend to slump.</p>
+      <p>It also eases you in. At first TrueLine only buzzes for big slouches, then it gets a little stricter as your posture improves.</p>
+      <p>And if you need a push, you can keep a daily streak going with friends.</p>
     </div>
     <div class="phone" aria-hidden="true">
       <div class="screen">
-        <div class="hi">Good afternoon</div>
-        <div class="ttl">Today's posture</div>
-        <div class="ring">
-          <svg width="170" height="170" viewBox="0 0 170 170">
-            <circle cx="85" cy="85" r="70" fill="none" stroke="#eef2f6" stroke-width="16"/>
-            <circle cx="85" cy="85" r="70" fill="none" stroke="#3b5675" stroke-width="16" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="88" transform="rotate(-90 85 85)"/>
-            <text x="85" y="88" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="40" fill="#3b5675">80%</text>
-            <text x="85" y="110" text-anchor="middle" font-family="Work Sans" font-size="11" fill="#5d6b7a">sitting tall</text>
-          </svg>
+        <h3>This week</h3>
+        <div class="sm">Time spent sitting straight</div>
+        <div class="bars">
+          <div style="height:38%"></div><div style="height:46%"></div><div style="height:44%"></div><div style="height:58%"></div><div style="height:62%"></div><div style="height:70%"></div><div class="today" style="height:76%"></div>
         </div>
-        <div class="stat-row">
-          <div class="stat"><small>Streak</small><strong>🔥 12 days</strong></div>
-          <div class="stat"><small>Nudges today</small><strong>9</strong></div>
-        </div>
-        <div class="friends">
-          <div style="font-weight:600;margin-bottom:6px">Friends' streaks</div>
-          <div class="f"><span>You</span><span>12 days</span></div>
-          <div class="f"><span>Friend 1</span><span>9 days</span></div>
-          <div class="f"><span>Friend 2</span><span>4 days</span></div>
+        <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div class="streak">
+          <div><span>Your streak</span><b>7 days</b></div>
+          <div><span>Jordan</span><span>5 days</span></div>
+          <div><span>Sam</span><span>3 days</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="features">
-  <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">Made for</span>
-      <h2>Long days at a screen.</h2>
-    </div>
-    <div class="aud-grid">
-      <div class="aud reveal">
-        <div class="age">Ages 15–24</div>
-        <h3>Students &amp; young adults</h3>
-        <p>Hours of studying, laptops and social media add up fast.</p>
-        <ul><li>Comfortable enough for a full school day</li><li>Affordable and easy to use</li><li>No bulky brace to explain to anyone</li></ul>
+<section>
+  <div class="col">
+    <h2>Who it's for</h2>
+    <div class="who">
+      <div>
+        <h3>Students</h3>
+        <p>Long study sessions, laptops on your lap and hours of scrolling. TrueLine is comfortable enough to wear through a school day and doesn't cost as much as most wearables.</p>
       </div>
-      <div class="aud reveal">
-        <div class="age">Ages 25–45</div>
-        <h3>Office &amp; desk workers</h3>
-        <p>Long routines and prolonged sitting make posture hard to hold all day.</p>
-        <ul><li>Discreet under work clothes</li><li>Durable for daily wear</li><li>Quiet reminders during meetings</li></ul>
+      <div>
+        <h3>People who work at a desk</h3>
+        <p>Meetings, emails and eight hours in a chair. TrueLine stays hidden under work clothes and reminds you quietly, even mid-meeting.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="compare">
-  <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">The difference</span>
-      <h2>Not your typical brace.</h2>
-    </div>
-    <table>
-      <thead><tr><th></th><th class="us">TrueLine</th><th>Traditional brace</th></tr></thead>
-      <tbody>
-        <tr><td>Hidden under clothes</td><td class="us"><span class="yes">✓</span></td><td><span class="no">✕</span></td></tr>
-        <tr><td>Comfortable all day</td><td class="us"><span class="yes">✓</span></td><td><span class="no">✕</span></td></tr>
-        <tr><td>Vibration reminders</td><td class="us"><span class="yes">✓</span></td><td><span class="no">✕</span></td></tr>
-        <tr><td>Progress tracking app</td><td class="us"><span class="yes">✓</span></td><td><span class="no">✕</span></td></tr>
-        <tr><td>Builds long-term habits</td><td class="us"><span class="yes">✓</span></td><td>Holds you in place</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="buy">
-  <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">Get yours</span>
-      <h2>Pre-order TrueLine</h2>
-      <p class="sub">Be one of the first to sit taller.</p>
-    </div>
-    <div class="price-card">
-      <div class="badge">Early bird</div>
-      <h3 style="font-size:1.6rem;text-transform:uppercase">TrueLine Starter Kit</h3>
-      <div class="price"><span id="unit">$95</span><small> USD</small></div>
+<section id="order" class="order">
+  <div class="col order-grid">
+    <div class="read">
+      <h2>Sold out for now</h2>
+      <p>TrueLine is $95, and we've sold every one we had. We're making more. Leave your email and we'll let you know as soon as it's back in stock.</p>
+      <p>Each TrueLine comes with:</p>
       <ul>
-        <li>TrueLine posture sensor</li>
+        <li>TrueLine sensor</li>
         <li>Adjustable stretch bands</li>
         <li>Charging cable</li>
-        <li>Free TrueLine companion app</li>
+        <li>The TrueLine app (free)</li>
       </ul>
-      <div class="qty">
-        <button type="button" id="minus" aria-label="Decrease quantity">−</button>
-        <output id="q">1</output>
-        <button type="button" id="plus" aria-label="Increase quantity">+</button>
+    </div>
+    <div class="box">
+      <form id="orderForm">
+        <div class="amt">$95</div>
+        <p class="note" style="margin:6px 0 8px">Out of stock</p>
+        <label for="name">Your name</label>
+        <input id="name" required autocomplete="name">
+        <label for="email">Your email</label>
+        <input id="email" type="email" required autocomplete="email">
+        <button class="btn" type="submit">Notify me</button>
+        <p class="note">This opens your email app with a message to us already written. Press send to join the list.</p>
+      </form>
+      <div class="done" id="done" role="status">
+        <div class="amt">Almost done</div>
+        <p style="margin-top:14px">Once you send that email, you're on the list. We'll email you when TrueLine is back in stock.</p>
       </div>
-      <div class="total">Total: <strong id="total">$95</strong></div>
-      <button class="btn btn-primary" id="openOrder" style="width:100%">Reserve mine</button>
-      <p class="fine">No payment taken now. We'll email you when TrueLine is ready to ship.</p>
     </div>
   </div>
 </section>
 
-<section id="faq" class="features">
-  <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">Questions</span>
-      <h2>FAQ</h2>
-    </div>
-    <div class="faq-list">
-      <details><summary>Can people see it under my clothes?</summary><p>No. TrueLine is designed to be slim and low-profile so it stays hidden under a T-shirt, hoodie or work shirt.</p></details>
-      <details><summary>How does it know when I'm slouching?</summary><p>A small sensor on your upper back notices when your posture drifts and gives a gentle vibration to remind you to sit up.</p></details>
-      <details><summary>Will it be uncomfortable to wear all day?</summary><p>TrueLine uses soft, stretchy bands instead of rigid straps, so it guides your back without restricting your movement.</p></details>
-      <details><summary>Do I need the app?</summary><p>The buzz works on its own, but the free app is where you see your posture stats, adjust settings gradually and keep streaks with friends.</p></details>
-      <details><summary>Am I charged when I pre-order?</summary><p>No. Reserving a TrueLine just saves your spot. We'll contact you by email before anything ships.</p></details>
+<section id="questions">
+  <div class="col">
+    <h2>Questions</h2>
+    <div class="qa">
+      <h3>Can people see it under my clothes?</h3>
+      <p>No. It's designed to lie flat under ordinary clothes, including a plain T-shirt.</p>
+      <h3>Is it uncomfortable to wear all day?</h3>
+      <p>It uses soft stretch bands rather than stiff straps, so you can move normally.</p>
+      <h3>Do I need the app?</h3>
+      <p>No, the buzz works on its own. The app is for tracking your progress, adjusting how strict it is and keeping streaks.</p>
+      <h3>When will it be back in stock?</h3>
+      <p>We're making more now. Join the list above and we'll email you as soon as it's available again.</p>
+      <h3>How do I contact you?</h3>
+      <p>Email us at <a href="mailto:trueline2027@gmail.com">trueline2027@gmail.com</a>.</p>
     </div>
   </div>
 </section>
-
-<div class="cta-band">
-  <div class="wrap">
-    <h2>Sit tall. Stand out.</h2>
-    <p>Better posture, one gentle buzz at a time.</p>
-    <a href="#buy" class="btn">Pre-order now</a>
-  </div>
-</div>
 
 <footer>
-  <div class="wrap">
-    <a href="#" class="logo"><span></span>TRUELINE</a>
-    <div>© 2026 TrueLine · A student start-up project</div>
-  </div>
+  <div class="col">TrueLine is a student start-up project. © 2026 TrueLine</div>
 </footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="modal-box">
-    <button class="close" id="closeModal" aria-label="Close">×</button>
-    <form id="orderForm">
-      <h3 id="mTitle">Reserve TrueLine</h3>
-      <p id="mSummary">1 × TrueLine Starter Kit · $95</p>
-      <label for="name">Name</label>
-      <input id="name" required autocomplete="name">
-      <label for="email">Email</label>
-      <input id="email" type="email" required autocomplete="email">
-      <button class="btn btn-primary" type="submit">Send my reservation</button>
-    </form>
-    <div class="thanks" id="thanks">
-      <h3>You're on the list!</h3>
-      <p>Your email app should have opened with your reservation. Hit send and we'll be in touch when TrueLine ships.</p>
-      <button class="btn btn-primary" id="done">Done</button>
-    </div>
-  </div>
-</div>
-
 <script>
-  // Change these two values to set your price and the inbox that receives reservations.
-  const PRICE = 95;
+  // Change this to update the inbox that receives restock sign-ups.
   const ORDER_EMAIL = "trueline2027@gmail.com";
 
-  let qty = 1;
   const $ = id => document.getElementById(id);
-  const fmt = n => "$" + n.toLocaleString();
-  $("unit").textContent = fmt(PRICE);
-  function update(){
-    $("q").textContent = qty;
-    $("total").textContent = fmt(PRICE * qty);
-    $("mSummary").textContent = qty + " × TrueLine Starter Kit · " + fmt(PRICE * qty);
-  }
-  update();
-  $("plus").onclick = () => { if (qty < 10) { qty++; update(); } };
-  $("minus").onclick = () => { if (qty > 1) { qty--; update(); } };
-
-  const modal = $("modal");
-  const open = () => { modal.classList.add("open"); $("orderForm").style.display = "block"; $("thanks").style.display = "none"; $("name").focus(); };
-  const close = () => modal.classList.remove("open");
-  $("openOrder").onclick = open;
-  $("closeModal").onclick = close;
-  $("done").onclick = close;
-  modal.onclick = e => { if (e.target === modal) close(); };
-  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 
   $("orderForm").onsubmit = e => {
     e.preventDefault();
-    const subject = "TrueLine pre-order: " + qty + " kit(s)";
-    const body = "Name: " + $("name").value + "\nEmail: " + $("email").value + "\nQuantity: " + qty + "\nTotal: " + fmt(PRICE * qty);
-    window.location.href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    const body = "Please email me when TrueLine is back in stock.\n\nName: " + $("name").value + "\nEmail: " + $("email").value;
+    location.href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent("TrueLine restock list") + "&body=" + encodeURIComponent(body);
     $("orderForm").style.display = "none";
-    $("thanks").style.display = "block";
+    $("done").style.display = "block";
   };
 
-  const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .15 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  // Shrink the headline if the font runs wider than the line.
+  const head = document.querySelector(".hero text");
+  const fit = () => {
+    head.setAttribute("font-size", 170);
+    const w = head.getComputedTextLength();
+    if (w > 960) head.setAttribute("font-size", Math.floor(170 * 960 / w));
+  };
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+
+  // The headline starts slouched and sits up once.
+  const spine = $("spine");
+  const slouch = [120, 250, 220, 600, 220, 110];
+  const straight = [120, 250, 120, 600, 120, 120];
+  const draw = t => {
+    const v = slouch.map((s, i) => s + (straight[i] - s) * t);
+    spine.setAttribute("d", `M0,${v[0]} C${v[1]},${v[2]} ${v[3]},${v[4]} 990,${v[5]}`);
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    draw(1);
+  } else {
+    const start = performance.now() + 700, dur = 1100;
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const tick = now => {
+      const t = Math.min(Math.max((now - start) / dur, 0), 1);
+      draw(ease(t));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 </script>
 </body>
 </html>
